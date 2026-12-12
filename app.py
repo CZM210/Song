@@ -15,7 +15,10 @@ LINE_CHANNEL_ACCESS_TOKEN = os.environ.get('LINE_CHANNEL_ACCESS_TOKEN', '')
 LINE_CHANNEL_SECRET = os.environ.get('LINE_CHANNEL_SECRET', '')
 
 # 你的 Google Apps Script 網頁應用程式網址（兼作私人點唱機入口）
-GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwyGfmbtBTHjHIJQHiP3iWbLgQeR70X6QiEqYRgg8QOVuiRoiW-krS-f03rGy63D5g/exec"
+GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwyGfmbtBTHjHIJQHiP3iWbLgQeR70X6QiEqYRgg8QOVuiRoiW-krS-f03rGy63D5g/exec?openExternalBrowser=1"
+
+
+
 
 line_bot_api = LineBotApi(LINE_CHANNEL_ACCESS_TOKEN)
 handler = WebhookHandler(LINE_CHANNEL_SECRET)
