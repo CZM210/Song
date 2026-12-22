@@ -1,8 +1,8 @@
 import os
 import re
 import threading
-import requests
 from urllib.parse import quote
+import requests
 from flask import Flask, request, abort
 from linebot import LineBotApi, WebhookHandler
 from linebot.exceptions import InvalidSignatureError
@@ -66,13 +66,16 @@ def handle_message(event):
     except Exception:
         owner = "老吳"
 
+    # 產生該使用者的專屬點唱機網址（一打開就自動停在他的歌單）
+    personal_url = f"{GAS_WEBAPP_URL}&user={quote(owner)}"
+
     fb_url = extract_url(user_text)
 
     if not fb_url:
         guide_msg = (
             f"🎵 你好，{owner}！\n"
             f"在 FB、IG、TikTok 影片按「分享」傳給我，就會自動存入你的專屬歌單！\n\n"
-            f"📻 打開私人點唱機：\n{GAS_WEBAPP_URL}"
+            f"📻 打開你的專屬點唱機：\n{personal_url}"
         )
         line_bot_api.reply_message(event.reply_token, TextSendMessage(text=guide_msg))
         return
@@ -100,8 +103,8 @@ def handle_message(event):
             reply_msg = (
                 f"🎵 已存入【{owner}】的專屬歌單：\n"
                 f"{title}\n\n"
-                f"👇 點擊播放，或打開點唱機連續收聽：\n"
-                f"{GAS_WEBAPP_URL}"
+                f"👇 點擊播放，或打開你的專屬點唱機連續收聽：\n"
+                f"{personal_url}"
             )
             messages = [
                 TextSendMessage(text=reply_msg),
